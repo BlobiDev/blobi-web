@@ -25,7 +25,7 @@ export async function lookup({ api, hash, fetchImpl }) {
   try {
     res = await fetchImpl(`${api}/v1/invites/check`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }),
-      referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store',
+      referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(8000),
     });
   } catch { return { state: 'error' }; }
   if (res.status === 429) return { state: 'busy' };
@@ -34,5 +34,6 @@ export async function lookup({ api, hash, fetchImpl }) {
   let data;
   try { data = await res.json(); } catch { return { state: 'error' }; }
   if (!STATES.has(data?.status)) return { state: 'error' };
+  if (data.status === 'pending' && (typeof data.expires_at !== 'string' || !Number.isFinite(Date.parse(data.expires_at)))) return { state: 'error' };
   return { state: data.status, expiresAt: data.expires_at };
 }

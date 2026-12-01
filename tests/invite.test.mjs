@@ -39,6 +39,7 @@ test('a valid fragment posts the token in the body, never in the URL', async () 
   assert.deepEqual(JSON.parse(seen.init.body), { token });
   assert.equal(seen.init.referrerPolicy, 'no-referrer');
   assert.equal(seen.init.credentials, 'omit');
+  assert.ok(seen.init.signal instanceof AbortSignal);
 });
 
 test('server answers map to page states', async () => {
@@ -48,6 +49,8 @@ test('server answers map to page states', async () => {
   assert.equal((await lookup({ api: 'https://x', hash, fetchImpl: reply(400, {}) })).state, 'invalid');
   assert.equal((await lookup({ api: 'https://x', hash, fetchImpl: reply(500, {}) })).state, 'error');
   assert.equal((await lookup({ api: 'https://x', hash, fetchImpl: reply(200, { status: 'weird' }) })).state, 'error');
+  assert.equal((await lookup({ api: 'https://x', hash, fetchImpl: reply(200, { status: 'pending' }) })).state, 'error');
+  assert.equal((await lookup({ api: 'https://x', hash, fetchImpl: reply(200, { status: 'used', expires_at: 'not a date' }) })).state, 'used');
   assert.equal((await lookup({ api: 'https://x', hash, fetchImpl: async () => { throw new TypeError('offline'); } })).state, 'error');
 });
 
@@ -59,9 +62,14 @@ test('invitation pages are noindex and no-referrer, and use the translated state
   assert.match(layout, /<meta name="referrer" content="no-referrer"\/>/);
   const component = await read('../src/components/Invite.astro');
   assert.doesNotMatch(component, /https?:\/\//, 'no third-party or hard-coded origins');
-  const en = JSON.parse(await read('../src/i18n/en.json')).invite.states;
-  const es = JSON.parse(await read('../src/i18n/es.json')).invite.states;
+  assert.match(component, /data-invite-retry/);
+  const inviteEn = JSON.parse(await read('../src/i18n/en.json')).invite;
+  const inviteEs = JSON.parse(await read('../src/i18n/es.json')).invite;
+  const en = inviteEn.states;
+  const es = inviteEs.states;
   assert.deepEqual(Object.keys(en), Object.keys(es));
+  assert.equal(inviteEn.retry, 'Try again');
+  assert.equal(inviteEs.retry, 'Intentar de nuevo');
 });
 
 test('the waitlist does not depend on the invitation settings', async () => {

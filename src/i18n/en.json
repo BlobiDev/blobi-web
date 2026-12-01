@@ -61,6 +61,7 @@
     "metaTitle": "Your invitation · Blobi",
     "title": "Your Blobi invitation",
     "back": "Back to Blobi",
+    "retry": "Try again",
     "states": {
       "checking": "Checking your invitation…",
       "noscript": "This page needs JavaScript to check your invitation. Keep the link: it is your invitation.",
