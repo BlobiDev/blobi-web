@@ -19,19 +19,22 @@ await new Promise((r) => setTimeout(r, 2500));
 const script = `(async () => {
   const hero = document.querySelector('[data-app-conversation][data-replica-id="hero"]');
   const count = () => hero.querySelector('[data-message-sequence="mika"]').children.length;
+  const ana = () => hero.querySelector('[data-message-sequence="ana-luz"]').children.length;
+  const weekend = () => hero.querySelector('[data-message-sequence="weekend"]').children.length;
   hero.scrollIntoView(); await new Promise((r) => setTimeout(r, 9000)); // let the first run finish
   const full = count();
+  const otherHistories = [ana(), weekend()];
   hero.querySelector('[data-app-tab]:not([data-app-tab="mika"])').click(); // leave the Mika tab
   hero.querySelector('[data-replay]').click();
   await new Promise((r) => setTimeout(r, 300));
   const restarted = count();
   const selected = hero.querySelector('[data-app-tab][aria-selected="true"]').dataset.appTab;
   await new Promise((r) => setTimeout(r, 9000));
-  return { full, restarted, selected, finished: count() };
+  return { full, restarted, selected, finished: count(), otherHistories, preserved: [ana(), weekend()], weekendUnread: hero.querySelector('[data-app-tab="weekend"]').dataset.unread };
 })()`;
 const r = await ev(script);
 console.log(JSON.stringify(r));
 ws.close(); proc.kill();
-const ok = r.full > 3 && r.restarted < r.full && r.selected === 'mika' && r.finished === r.full;
-console.log(ok ? 'PASS replay restarts the real conversation' : 'FAIL');
+const ok = r.full > 3 && r.restarted < r.full && r.selected === 'mika' && r.finished === r.full && r.otherHistories[0] === 3 && r.otherHistories[1] === 4 && JSON.stringify(r.otherHistories) === JSON.stringify(r.preserved) && r.weekendUnread === 'true';
+console.log(ok ? 'PASS replay preserves other histories and marks weekend unread' : 'FAIL');
 process.exit(ok ? 0 : 1);

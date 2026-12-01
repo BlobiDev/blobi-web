@@ -230,12 +230,8 @@ for (const contacts of document.querySelectorAll<HTMLElement>('[data-app-contact
   contacts.querySelectorAll<HTMLButtonElement>('[data-contact-open]').forEach((button) => button.addEventListener('click',()=>openContact(button)));
 }
 
-const initialRows = new Map<string, HTMLElement[]>();
-if (mainConversation) {
-  mainConversation.querySelectorAll<HTMLElement>('[data-message-sequence]').forEach((sequence) => {
-    initialRows.set(sequence.dataset.messageSequence ?? '',Array.from(sequence.children).map((row)=>row.cloneNode(true) as HTMLElement));
-  });
-}
+const mikaSequence = mainConversation?.querySelector<HTMLElement>('[data-message-sequence="mika"]');
+const initialMikaRows = Array.from(mikaSequence?.children ?? [], (row) => row.cloneNode(true) as HTMLElement);
 let runToken=0;
 let hasPlayed=false;
 function clearUnread(): void {
@@ -254,13 +250,12 @@ function setUnread(id:string):void{
 async function playConversation():Promise<void>{
   if(!mainConversation)return;
   hasPlayed=true; const token=++runToken; clearUnread(); selectTab('mika');
-  for(const [id] of initialRows){const sequence=mainConversation.querySelector<HTMLElement>(`[data-message-sequence="${CSS.escape(id)}"]`);sequence?.replaceChildren();}
-  const rows=initialRows.get('mika')??[]; const sequence=mainConversation.querySelector<HTMLElement>('[data-message-sequence="mika"]');
-  for(const [index,row] of rows.entries()){
+  mikaSequence?.replaceChildren();
+  for(const [index,row] of initialMikaRows.entries()){
     if(token!==runToken)return;
-    sequence?.append(row.cloneNode(true));
+    mikaSequence?.append(row.cloneNode(true));
     const panel=historyFor('mika'); if(panel)panel.scrollTop=panel.scrollHeight;
-    if(index===2){const groupRows=initialRows.get('weekend')??[];if(groupRows[0])historyFor('weekend')?.querySelector('[data-message-sequence]')?.append(groupRows[0].cloneNode(true));setUnread('weekend');}
+    if(index===2)setUnread('weekend');
     await new Promise((resolve)=>window.setTimeout(resolve,reducedMotion?0:720));
   }
   if(token!==runToken)return;
