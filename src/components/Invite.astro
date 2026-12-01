@@ -5,18 +5,28 @@ import { invitesApiBase } from '../lib/invites.mjs';
 const { lang = 'en' } = Astro.props as { lang: 'en' | 'es' };
 const t = (lang === 'es' ? es : en).invite;
 const api = invitesApiBase(import.meta.env);
-const order = ['checking', 'pending', 'used', 'expired', 'revoked', 'invalid', 'missing', 'unavailable', 'error', 'busy'] as const;
+// The Redeem button only exists when the build enables it (production stays check-only until approved).
+const redeem = Boolean(api) && import.meta.env.PUBLIC_INVITES_REDEEM === 'true';
+const order = ['checking', 'pending', 'pendingRedeem', 'working', 'redeemed', 'gone', 'redeemFailed', 'used', 'expired', 'revoked', 'invalid', 'missing', 'unavailable', 'error', 'busy'] as const;
 ---
 <main id="main-content" class="invite">
   <div class="invite-inner wrap">
     <img src="/brand/blobi-icon.svg" alt="" width="120" height="120"/>
     <h1>{t.title}</h1>
-    <div data-invite data-lang={lang} data-api={api ?? ''}>
+    <div data-invite data-lang={lang} data-api={api ?? ''} data-redeem={redeem ? 'true' : 'false'}>
       <div role="status" aria-live="polite">
         {order.map((state) => <p data-state={state} hidden={state !== (api ? 'checking' : 'unavailable')}>{t.states[state]}</p>)}
         {api && <noscript><p>{t.states.noscript}</p></noscript>}
       </div>
       {api && <button class="invite-back" type="button" data-invite-retry hidden>{t.retry}</button>}
+      {redeem && <button class="invite-back" type="button" data-invite-redeem hidden>{t.redeem}</button>}
+      {redeem && (
+        <div class="invite-permit" data-invite-permit hidden>
+          <a class="invite-back" data-invite-open href="#">{t.openApp}</a>
+          <label>{t.permitLabel}<input type="text" readonly data-invite-permit-text /></label>
+          <button class="invite-back" type="button" data-invite-copy data-copied={t.copied}>{t.copy}</button>
+        </div>
+      )}
     </div>
     <a class="invite-back" href={lang === 'es' ? '/es/' : '/'}>{t.back}</a>
   </div>
@@ -30,6 +40,9 @@ const order = ['checking', 'pending', 'used', 'expired', 'revoked', 'invalid', '
 .invite p{max-width:46ch;margin:18px 0 30px;color:var(--ink-2);font-size:18px;line-height:1.55}
 .invite-back{display:inline-flex;min-height:44px;align-items:center;padding:0 18px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
 .invite-back:hover{background:var(--ink-hover)}
-[data-invite-retry]{border:0;margin-bottom:12px}
+[data-invite-retry],[data-invite-redeem],[data-invite-copy]{border:0;margin-bottom:12px;cursor:pointer}
+.invite-permit{display:grid;gap:12px;justify-items:center}
+.invite-permit label{display:grid;gap:6px;color:var(--ink-2);font-size:14px}
+.invite-permit input{width:min(520px,86vw);padding:10px 12px;border:1px solid var(--ink-2);border-radius:8px;font:13px var(--font-mono,monospace)}
 [data-invite-retry][aria-disabled="true"]{cursor:wait}
 </style>

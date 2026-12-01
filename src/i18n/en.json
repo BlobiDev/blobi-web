@@ -73,7 +73,17 @@
       "missing": "Open this page from the invitation link you received.",
       "unavailable": "Invitation checks are not available right now. Keep your link and try again later.",
       "error": "We could not check your invitation. Try again in a moment.",
-      "busy": "Too many attempts. Wait a minute and try again."
-    }
+      "busy": "Too many attempts. Wait a minute and try again.",
+      "pendingRedeem": "This invitation is valid until {date}. Press Redeem to get your one-time registration permit, then create your account in the Blobi app. Redeeming uses one of this invitation's uses.",
+      "working": "Getting your registration permit…",
+      "redeemed": "Your registration permit is ready and works once until {date}. Open Blobi to choose your username and password. Your password never reaches this site.",
+      "gone": "This invitation can no longer be used.",
+      "redeemFailed": "We could not issue your permit. Nothing was used. Try again in a moment."
+    },
+    "redeem": "Redeem",
+    "openApp": "Open Blobi",
+    "copy": "Copy permit link",
+    "copied": "Copied",
+    "permitLabel": "Permit link (paste it into Blobi if it does not open)"
   }
 }

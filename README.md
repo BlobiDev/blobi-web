@@ -63,7 +63,7 @@ Version 2 (2026-11-15) replaced the Daylight design with a conventional product 
 
 `/invite/` (EN) and `/es/invitacion/` (ES) show the state of an early-access invitation. The token travels in the URL fragment (`/invite/#<token>`), which browsers never send to a server, so it stays out of nginx and Cloudflare logs and the `Referer`. The page reads it, removes it from the address bar and sends it in a POST body to the invitation service (the `blobi-invites` repository). The pages are `noindex` and `no-referrer`.
 
-`PUBLIC_INVITES_API` (build argument, optional) is the https origin of that service, for example `https://api.example.org`. `http://localhost:…` is accepted for development. When it is empty the page says invitations cannot be checked and ships no script, so it makes no request. It has nothing to do with the waitlist settings. `publish.yml` reads it from the repository variable of the same name.
+`PUBLIC_INVITES_API` (build argument, optional) is the https origin of that service, for example `https://api.example.org`. `http://localhost:…` is accepted for development. When it is empty the page says invitations cannot be checked and ships no script, so it makes no request. `PUBLIC_INVITES_REDEEM=true` (build argument, default off) adds the **Redeem / Canjear** button: opening or reloading the page only checks; pressing it spends one use and shows a single-use registration link (`xmpp:…`) to open in Blobi. Leave it off in production until redemption is approved. It has nothing to do with the waitlist settings. `publish.yml` reads it from the repository variable of the same name.
 
 ## Configuration summary
 
