@@ -93,16 +93,7 @@ jobs:
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
           FLAG: ${{ vars.PUBLIC_INVITES_REDEEM }}
-        run: |
-          set -euo pipefail
-          docker run -d --name web-check -p 127.0.0.1:18080:8080 "$IMAGE@$DIGEST" >/dev/null
-          trap 'docker rm -f web-check >/dev/null' EXIT
-          for _ in $(seq 30); do curl -fs -o /dev/null http://127.0.0.1:18080/invite/ && break; sleep 1; done
-          for page in /invite/ /es/invitacion/; do
-            n=$(curl -fs "http://127.0.0.1:18080$page" | grep -c '<button[^>]*data-invite-redeem' || true)
-            if [ "$FLAG" = true ]; then [ "$n" -gt 0 ] || { echo "::error::$page lacks the Redeem button but the flag is on"; exit 1; }
-            else [ "$n" = 0 ] || { echo "::error::$page shows the Redeem button but the flag is off"; exit 1; }; fi
-          done
+        run: scripts/check-invite-image.sh "$IMAGE@$DIGEST" "$FLAG"
 
       - name: Tag the scanned digest and check it
         id: tag
