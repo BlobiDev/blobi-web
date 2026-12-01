@@ -64,6 +64,7 @@ jobs:
             PUBLIC_WAITLIST_LIST_EN=${{ vars.PUBLIC_WAITLIST_LIST_EN }}
             PUBLIC_WAITLIST_LIST_ES=${{ vars.PUBLIC_WAITLIST_LIST_ES }}
             PUBLIC_INVITES_API=${{ vars.PUBLIC_INVITES_API }}
+            PUBLIC_INVITES_REDEEM=${{ vars.PUBLIC_INVITES_REDEEM }}
           labels: |
             org.opencontainers.image.source=https://github.com/blobidev/blobi-web
             org.opencontainers.image.revision=${{ github.sha }}
@@ -86,6 +87,22 @@ jobs:
           docker run --rm -v "$PWD/scan:/scan" "$TRIVY" convert --format table /scan/trivy.json
           [ "$rc" = 0 ]
           jq -e --arg ref "$IMAGE@$DIGEST" '.ArtifactName == $ref' scan/trivy.json >/dev/null
+
+      # The pushed image itself must show the Redeem button exactly when the flag is "true".
+      - name: Check the invitation pages against PUBLIC_INVITES_REDEEM
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          FLAG: ${{ vars.PUBLIC_INVITES_REDEEM }}
+        run: |
+          set -euo pipefail
+          docker run -d --name web-check -p 127.0.0.1:18080:8080 "$IMAGE@$DIGEST" >/dev/null
+          trap 'docker rm -f web-check >/dev/null' EXIT
+          for _ in $(seq 30); do curl -fs -o /dev/null http://127.0.0.1:18080/invite/ && break; sleep 1; done
+          for page in /invite/ /es/invitacion/; do
+            n=$(curl -fs "http://127.0.0.1:18080$page" | grep -c '<button[^>]*data-invite-redeem' || true)
+            if [ "$FLAG" = true ]; then [ "$n" -gt 0 ] || { echo "::error::$page lacks the Redeem button but the flag is on"; exit 1; }
+            else [ "$n" = 0 ] || { echo "::error::$page shows the Redeem button but the flag is off"; exit 1; }; fi
+          done
 
       - name: Tag the scanned digest and check it
         id: tag
@@ -113,13 +130,14 @@ jobs:
           SET_PUBLIC_WAITLIST_LIST_EN: ${{ vars.PUBLIC_WAITLIST_LIST_EN != '' }}
           SET_PUBLIC_WAITLIST_LIST_ES: ${{ vars.PUBLIC_WAITLIST_LIST_ES != '' }}
           SET_PUBLIC_INVITES_API: ${{ vars.PUBLIC_INVITES_API != '' }}
+          REDEEM_ON: ${{ vars.PUBLIC_INVITES_REDEEM == 'true' }}
         run: |
           set -euo pipefail
           version=$(docker run --rm "$TRIVY" --version | sed -n 's/^Version: //p')
           jq -n --arg version "$version" '{image: env.IMAGE, tag: (if env.TAGGED == "success" then env.TAG else null end),
             digest: env.DIGEST, commit: env.COMMIT, run_id: env.RUN_ID,
             trivy: {version: $version, image: env.TRIVY, severity: "HIGH,CRITICAL", result: env.SCAN},
-            tag_check: env.TAGGED, build_variables_set: {PUBLIC_WAITLIST_ENDPOINT: (env.SET_PUBLIC_WAITLIST_ENDPOINT == "true"), PUBLIC_WAITLIST_LIST_EN: (env.SET_PUBLIC_WAITLIST_LIST_EN == "true"), PUBLIC_WAITLIST_LIST_ES: (env.SET_PUBLIC_WAITLIST_LIST_ES == "true"), PUBLIC_INVITES_API: (env.SET_PUBLIC_INVITES_API == "true")}}' > publish-record.json
+            tag_check: env.TAGGED, build_variables_set: {PUBLIC_WAITLIST_ENDPOINT: (env.SET_PUBLIC_WAITLIST_ENDPOINT == "true"), PUBLIC_WAITLIST_LIST_EN: (env.SET_PUBLIC_WAITLIST_LIST_EN == "true"), PUBLIC_WAITLIST_LIST_ES: (env.SET_PUBLIC_WAITLIST_LIST_ES == "true"), PUBLIC_INVITES_API: (env.SET_PUBLIC_INVITES_API == "true")}, build_flags: {PUBLIC_INVITES_REDEEM: (env.REDEEM_ON == "true")}}' > publish-record.json
           { echo '### publish record'; echo '```json'; cat publish-record.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -23,6 +23,9 @@ ENV PUBLIC_WAITLIST_ENDPOINT=$PUBLIC_WAITLIST_ENDPOINT \
 # Invitation API origin (see README). Empty builds the invitation pages without any request.
 ARG PUBLIC_INVITES_API=""
 ENV PUBLIC_INVITES_API=$PUBLIC_INVITES_API
+# Adds the Redeem button. Anything but "true" builds the check-only page (the default).
+ARG PUBLIC_INVITES_REDEEM=""
+ENV PUBLIC_INVITES_REDEEM=$PUBLIC_INVITES_REDEEM
 
 RUN pnpm test \
     && pnpm check \
