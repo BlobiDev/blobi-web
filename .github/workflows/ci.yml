@@ -30,6 +30,8 @@ jobs:
       - run: pnpm check
       - run: PUBLIC_INVITES_API=http://127.0.0.1:18787 pnpm build
       - run: pnpm test:browser:invite
+      - run: PUBLIC_INVITES_API=http://127.0.0.1:18788 PUBLIC_INVITES_REDEEM=true pnpm astro build --outDir dist-redeem
+      - run: pnpm test:browser:redeem
       - name: Build the image (not pushed)
         run: docker build -t blobi-web:ci .
       - name: Scan the image (fails on any high or critical vulnerability)

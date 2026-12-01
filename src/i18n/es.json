@@ -73,7 +73,17 @@
       "missing": "Abre esta página desde el enlace de invitación que recibiste.",
       "unavailable": "Ahora mismo no se pueden comprobar invitaciones. Guarda tu enlace e inténtalo más tarde.",
       "error": "No pudimos comprobar tu invitación. Inténtalo de nuevo en un momento.",
-      "busy": "Demasiados intentos. Espera un minuto e inténtalo de nuevo."
-    }
+      "busy": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+      "pendingRedeem": "Esta invitación es válida hasta el {date}. Pulsa Canjear para obtener tu permiso de registro de un solo uso y luego crea tu cuenta en la aplicación Blobi. Canjear usa uno de los usos de esta invitación.",
+      "working": "Obteniendo tu permiso de registro…",
+      "redeemed": "Tu permiso de registro está listo y funciona una sola vez hasta el {date}. Abre Blobi para elegir tu nombre de usuario y contraseña. Tu contraseña nunca llega a este sitio.",
+      "gone": "Esta invitación ya no se puede usar.",
+      "redeemFailed": "No pudimos emitir tu permiso. No se usó nada. Inténtalo de nuevo en un momento."
+    },
+    "redeem": "Canjear",
+    "openApp": "Abrir Blobi",
+    "copy": "Copiar enlace del permiso",
+    "copied": "Copiado",
+    "permitLabel": "Enlace del permiso (pégalo en Blobi si no se abre)"
   }
 }

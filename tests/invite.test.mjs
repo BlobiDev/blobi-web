@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { invitesApiBase, lookup } from '../src/lib/invites.mjs';
+import { invitesApiBase, lookup, redeem } from '../src/lib/invites.mjs';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 const token = 'A'.repeat(43);
@@ -76,4 +76,45 @@ test('the waitlist does not depend on the invitation settings', async () => {
   for (const file of ['../src/components/WaitlistForm.astro', '../src/lib/waitlist.mjs']) {
     assert.doesNotMatch(await read(file), /INVITES|invites|invite/i, file);
   }
+});
+
+test('redeem posts the token in the body only, and returns a permit link only when it is well formed', async () => {
+  let seen; const hash = `#${token}`;
+  const permit = { registration: { uri: 'xmpp:blobi.dev?register;preauth=abcdefghijklmnop1234', expires_at: '2026-12-05T00:00:00Z' } };
+  const ok = async (url, init) => { seen = { url, init }; return new Response(JSON.stringify(permit), { status: 201 }); };
+  assert.deepEqual(await redeem({ api: 'https://api.example.org', hash, fetchImpl: ok }), { state: 'redeemed', uri: permit.registration.uri, expiresAt: permit.registration.expires_at });
+  assert.equal(seen.url, 'https://api.example.org/v1/invites/redeem');
+  assert.ok(!seen.url.includes(token));
+  assert.deepEqual(JSON.parse(seen.init.body), { token });
+  assert.equal(seen.init.referrerPolicy, 'no-referrer');
+  for (const uri of ['javascript:alert(1)', 'https://evil.example/?register;preauth=abcdefghijklmnop1234', 'xmpp:a.b?register;preauth=<script>', 'xmpp:blobi.dev?register;preauth=short']) {
+    assert.equal((await redeem({ api: 'https://x', hash, fetchImpl: reply(201, { registration: { uri, expires_at: '2026-12-05T00:00:00Z' } }) })).state, 'redeemFailed', uri);
+  }
+});
+
+test('redeem maps every server answer, never sends a malformed token and never runs on its own', async () => {
+  const hash = `#${token}`;
+  const state = async (status, body = {}) => (await redeem({ api: 'https://x', hash, fetchImpl: reply(status, body) })).state;
+  assert.equal(await state(410), 'gone');
+  assert.equal(await state(404), 'invalid');
+  assert.equal(await state(429), 'busy');
+  for (const status of [502, 503, 500]) assert.equal(await state(status), 'redeemFailed');
+  assert.equal((await redeem({ api: 'https://x', hash, fetchImpl: async () => { throw new TypeError('offline'); } })).state, 'redeemFailed');
+  const never = async () => { throw new Error('must not be called'); };
+  assert.equal((await redeem({ api: 'https://x', hash: '#short', fetchImpl: never })).state, 'invalid');
+  assert.equal((await redeem({ api: null, hash, fetchImpl: never })).state, 'invalid');
+  // Opening or reloading the page only checks; redeeming is wired to the button alone.
+  const script = await read('../src/scripts/invite.ts');
+  assert.equal(script.match(/redeem\(\{/g).length, 1);
+  assert.match(script, /redeemBtn\?\.addEventListener\('click'/);
+});
+
+test('the Redeem button and the permit panel exist only when the build enables them, in both languages', async () => {
+  const component = await read('../src/components/Invite.astro');
+  assert.match(component, /PUBLIC_INVITES_REDEEM === 'true'/);
+  assert.match(component, /\{redeem && <button[^>]*data-invite-redeem/);
+  const en = JSON.parse(await read('../src/i18n/en.json')).invite, es = JSON.parse(await read('../src/i18n/es.json')).invite;
+  assert.equal(en.redeem, 'Redeem');
+  assert.equal(es.redeem, 'Canjear');
+  assert.deepEqual(Object.keys(en), Object.keys(es));
 });

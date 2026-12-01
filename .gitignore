@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-redeem/
 .astro/
 # Internal agent/AI-workflow material: never commit
 TASKS_*.md

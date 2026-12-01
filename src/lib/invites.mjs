@@ -37,3 +37,30 @@ export async function lookup({ api, hash, fetchImpl }) {
   if (data.status === 'pending' && (typeof data.expires_at !== 'string' || !Number.isFinite(Date.parse(data.expires_at)))) return { state: 'error' };
   return { state: data.status, expiresAt: data.expires_at };
 }
+
+const PERMIT_RE = /^xmpp:[A-Za-z0-9.-]{1,253}\?register;preauth=[A-Za-z0-9_-]{16,64}$/;
+
+/**
+ * Spends one use and returns the registration permit. Only ever called from a button press, never on load.
+ * The invite token and the permit go in the body and the response only, never in a URL.
+ */
+export async function redeem({ api, hash, fetchImpl }) {
+  const token = hash.replace(/^#/, '');
+  if (!api || !TOKEN_RE.test(token)) return { state: 'invalid' };
+  let res;
+  try {
+    res = await fetchImpl(`${api}/v1/invites/redeem`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token }),
+      referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(10000),
+    });
+  } catch { return { state: 'redeemFailed' }; }
+  if (res.status === 429) return { state: 'busy' };
+  if (res.status === 410) return { state: 'gone' };
+  if (res.status === 404 || res.status === 400) return { state: 'invalid' };
+  if (res.status !== 201) return { state: 'redeemFailed' };
+  let data;
+  try { data = await res.json(); } catch { return { state: 'redeemFailed' }; }
+  const reg = data?.registration;
+  if (typeof reg?.uri !== 'string' || !PERMIT_RE.test(reg.uri) || !Number.isFinite(Date.parse(reg.expires_at))) return { state: 'redeemFailed' };
+  return { state: 'redeemed', uri: reg.uri, expiresAt: reg.expires_at };
+}
