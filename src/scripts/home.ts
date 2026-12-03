@@ -85,10 +85,6 @@ for (const contacts of document.querySelectorAll<HTMLElement>('[data-app-contact
       item.hidden = !item.dataset.contactSearchText?.toLocaleLowerCase(lang).includes(query);
     });
   });
-  contacts.querySelector<HTMLButtonElement>('[data-theme-toggle]')?.addEventListener('click', () => {
-    const next = contacts.dataset.themeVariant === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-  });
 }
 
 let currentTheme: AppThemeId = DEFAULT_APP_THEME;
@@ -101,14 +97,13 @@ function paintReplicas(): void {
     node.dataset.themeVariant = currentVariant;
     node.style.cssText = appThemeStyle(currentVariant, currentTheme);
   });
-  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
-    const dark = currentVariant === 'dark';
-    // Live Nostalgia Modern has a single light look; the light/dark toggle belongs to the Blobi theme.
-    button.hidden = currentTheme !== 'blobi';
-    button.dataset.variant = currentVariant;
-    button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', dark ? demo.window.themeLight : demo.window.themeDark);
-    button.textContent = dark ? demo.window.themeLightShort : demo.window.themeDarkShort;
+  document.querySelectorAll<HTMLElement>('[data-appearance-switch]').forEach((group) => {
+    group.hidden = currentTheme !== 'blobi';
+    group.querySelectorAll<HTMLButtonElement>('[data-preview-variant]').forEach((option) => {
+      const selected = option.dataset.previewVariant === currentVariant;
+      option.setAttribute('aria-checked', String(selected));
+      option.tabIndex = selected ? 0 : -1;
+    });
   });
   document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]').forEach((option) => {
     const selected = option.dataset.themeChoice === currentTheme;
@@ -142,6 +137,23 @@ document.querySelectorAll<HTMLElement>('[data-theme-switch]').forEach((group) =>
     });
   });
 });
+document.querySelectorAll<HTMLElement>('[data-appearance-switch]').forEach((group) => {
+  const options = Array.from(group.querySelectorAll<HTMLButtonElement>('[data-preview-variant]'));
+  options.forEach((option, index) => {
+    option.addEventListener('click', () => {
+      const variant = option.dataset.previewVariant;
+      if (variant === 'light' || variant === 'dark') applyTheme(variant);
+    });
+    option.addEventListener('keydown', (event) => {
+      if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      const next = options[(index + (event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length];
+      const variant = next?.dataset.previewVariant;
+      if (next && (variant === 'light' || variant === 'dark')) { applyTheme(variant); next.focus(); }
+    });
+  });
+});
+paintReplicas();
 try { const saved = localStorage.getItem(THEME_KEY); if (isAppTheme(saved) && saved !== currentTheme) selectAppTheme(saved, false); } catch { /* keep the default */ }
 
 const tabList = mainConversation?.querySelector<HTMLElement>('[role="tablist"]');
@@ -255,7 +267,7 @@ async function playConversation():Promise<void>{
     if(token!==runToken)return;
     mikaSequence?.append(row.cloneNode(true));
     const panel=historyFor('mika'); if(panel)panel.scrollTop=panel.scrollHeight;
-    if(index===2)setUnread('weekend');
+    if(index===2)setUnread('ana-luz');
     await new Promise((resolve)=>window.setTimeout(resolve,reducedMotion?0:720));
   }
   if(token!==runToken)return;

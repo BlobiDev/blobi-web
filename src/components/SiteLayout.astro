@@ -27,14 +27,13 @@ const links = [[`${homePath}#demo`, copy.nav.demo], [`${homePath}#status`, copy.
           {lang === 'en' ? <span aria-current="page">EN</span> : <a href="/" lang="en" hreflang="en">EN</a>}
           {lang === 'es' ? <span aria-current="page">ES</span> : <a href="/es/" lang="es" hreflang="es">ES</a>}
         </nav>
-        <a class="nav-cta" href={`${homePath}#waitlist`}>{copy.nav.waitlist}</a>
+        <a class="nav-cta" href={`${homePath}#access`}>{copy.nav.access}</a>
       </div>
     </header>
     <slot/>
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <span class="brand"><img src="/brand/blobi-icon.svg" alt="" width="28" height="28"/><span>Blobi</span></span>
-        <p>{copy.footer.privacy}</p>
         <span class="project-status"><i aria-hidden="true"></i>{copy.status.project}</span>
       </div>
     </footer>
@@ -60,8 +59,8 @@ const links = [[`${homePath}#demo`, copy.nav.demo], [`${homePath}#status`, copy.
 .footer-inner .brand{color:#fff;font-size:18px}
 .footer-inner p{margin:0;color:#e9fbe0;font-size:14px}
 .footer-inner .project-status{color:#e9fbe0}
-@media(max-width:900px){.site-nav{display:none}}
-@media(max-width:640px){.topbar{gap:10px}.topbar>.project-status{display:none}.language-switch{margin-left:auto}.nav-cta{padding:0 12px}.footer-inner .project-status{margin-left:0}}
+@media(max-width:900px){.topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px 14px;padding-block:8px}.brand,.project-status,.language-switch,.nav-cta{grid-row:1}.brand{grid-column:1}.project-status{grid-column:2;margin-left:0}.language-switch{grid-column:3}.nav-cta{grid-column:4}.site-nav{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;border-top:1px solid var(--sky-line);padding-top:4px}}
+@media(max-width:640px){.topbar{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px}.topbar>.project-status{display:none}.language-switch{grid-column:2;justify-self:end}.nav-cta{grid-column:3;padding:0 12px}.site-nav{grid-column:1/-1}.site-nav a{padding:8px 6px;font-size:14px}.footer-inner .project-status{margin-left:0}}
 @media(max-width:360px){.brand span{display:none}}
 </style>
 <script src="../scripts/site.ts"></script>

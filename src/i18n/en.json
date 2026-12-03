@@ -6,7 +6,7 @@
     "demo": "Demo",
     "status": "Status",
     "themes": "Themes",
-    "waitlist": "Waitlist"
+    "access": "Early access"
   },
   "brand": {
     "home": "Blobi home",
@@ -14,26 +14,35 @@
   },
   "status": {
     "available": "Available",
+    "early-access": "Works in early access",
     "in-progress": "In development",
     "planned": "Planned",
-    "project": "In development, no release yet"
+    "project": "Invitation-only early access · no public release"
   },
   "home": {
-    "metaTitle": "Blobi: your friends, online again",
-    "title": "Your friends, online again.",
-    "lead": "Blobi is a desktop messenger for Linux, Windows and macOS. Your contacts live in their own window, chats open in tabs, and it is being built on XMPP, the open chat standard.",
-    "tryPresence": "Try it: set your status in the contacts window, or switch the theme.",
+    "metaTitle": "Blobi: desktop messenger in invitation-only early access",
+    "title": "A familiar desktop messenger, built for today.",
+    "lead": "Blobi brings contacts, presence and direct chats into a desktop app built on XMPP. Linux is the main platform. Early access is by invitation for a small group; there is no public download.",
+    "demoCta": "Try the browser demo",
+    "accessCta": "How to get in",
+    "tryPresence": "Try changing your presence in the contacts window. The browser preview stays local.",
     "windowsTitle": "Contacts in one window, conversations in another",
-    "demoLead": "Click a contact to open a tab, send a nudge, or replay the chat. This is a scripted demo running in your browser, and nothing here is sent anywhere.",
-    "statusTitle": "What exists so far",
-    "statusLead": "Blobi has no public release yet. This list says where each part stands in the desktop prototype.",
-    "themesTitle": "Make it look like yours",
-    "themesLead": "Blobi includes two themes: Live Nostalgia Modern, and Blobi in light and dark. The other eight are community theme packs, and the Theme Studio editor is still in development.",
+    "demoLead": "Open a contact to add a tab, send a local nudge, or replay the scripted conversation. The preview sends no messages.",
+    "statusTitle": "What works today",
+    "statusLead": "These states describe the invitation build. Call interfaces are experimental; end-to-end encryption is designed but not implemented.",
+    "notAvailableTitle": "Not in this build",
+    "notAvailable": "There are no group chats or history sync, and the app cannot create invitations.",
+    "platformsTitle": "Platform status",
+    "platformLinux": "Linux — primary platform",
+    "platformWindows": "Windows — builds and opens; limited testing",
+    "platformMac": "macOS — app not built yet",
+    "themesTitle": "Choose a look",
+    "themesLead": "Preview the Blobi and Live Nostalgia Modern themes, plus community themes. The preview controls do not change the site.",
     "themeGallery": "Theme gallery",
     "builtInTheme": "Built in, light and dark",
     "communityTheme": "Community theme",
-    "closingTitle": "Want to know when you can try it?",
-    "closingText": "Leave your email and we will write once there is a build you can install.",
+    "closingTitle": "Early access is by invitation",
+    "closingText": "Access is limited to a small group. If you received a Blobi invitation, open its link to redeem it, then create your account in the desktop app. There is no public download.",
     "builtInThemeOne": "Built in"
   },
   "waitlist": {
@@ -45,17 +54,18 @@
     "closed": "The waitlist is not open yet. Check back soon.",
     "trap": "Leave this field empty"
   },
-  "footer": {
-    "privacy": "This site uses no cookies, analytics or third-party requests."
-  },
   "thanks": {
-    "metaTitle": "Check your inbox · Blobi",
-    "title": "Check your inbox",
-    "text": "We sent you an email. Open the link inside to confirm your place on the waitlist. If it doesn't arrive in a few minutes, look in your spam folder.",
+    "metaTitle": "Invitation-only early access · Blobi",
+    "title": "There is no public waitlist",
+    "text": "Blobi is in private early access by invitation. If you received an invitation, open its link to redeem it and create your account in the desktop app.",
     "back": "Back to Blobi"
   },
   "themeSwitch": {
-    "label": "Theme"
+    "label": "Preview controls",
+    "theme": "App theme",
+    "appearance": "Blobi appearance",
+    "light": "Light",
+    "dark": "Dark"
   },
   "invite": {
     "metaTitle": "Your invitation · Blobi",
@@ -65,7 +75,7 @@
     "states": {
       "checking": "Checking your invitation…",
       "noscript": "This page needs JavaScript to check your invitation. Keep the link: it is your invitation.",
-      "pending": "This invitation is valid until {date}. You will be able to create your account when the app is available. Keep this link.",
+      "pending": "This invitation is valid until {date}. Keep this link and redeem it when you are ready to create your account in the desktop app.",
       "used": "This invitation has already been used.",
       "expired": "This invitation has expired.",
       "revoked": "This invitation was revoked.",

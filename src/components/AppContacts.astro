@@ -25,9 +25,6 @@ const presenceOf = (value: string): typeof presenceEntries[number] => value as t
     <header class="contacts-hero">
       <div class="contacts-hero-top">
         <img class="contacts-wordmark" src="/brand/blobi-logo.svg" alt="Blobi" width="112" height="112"/>
-        <button class="theme-toggle" type="button" data-theme-toggle data-variant={variant} hidden={theme !== 'blobi'} aria-label={variant === 'light' ? copy.window.themeDark : copy.window.themeLight} aria-pressed={variant === 'dark' ? 'true' : 'false'}>
-          {variant === 'light' ? copy.window.themeDarkShort : copy.window.themeLightShort}
-        </button>
       </div>
       <div class="profile-card">
         <BlobAvatar seed={3} presence="online" size={72} label={copy.window.profile}/>

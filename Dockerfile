@@ -47,6 +47,7 @@ RUN apk del --no-cache nginx-module-geoip nginx-module-image-filter nginx-module
 USER nginx
 
 COPY --from=builder /app/dist/ /usr/share/nginx/html/
+COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 8080
 

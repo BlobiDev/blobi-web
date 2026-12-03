@@ -1,6 +1,6 @@
 ---
 name: Blobi web
-description: Product landing page for an in-development desktop messenger
+description: Product landing page for an invitation-only early-access desktop messenger
 colors:
   paper: "#ffffff"
   paper-soft: "#f5f8fc"
@@ -84,41 +84,42 @@ components:
     textColor: "{colors.paper}"
     rounded: "{rounded.control}"
     height: "40px"
-  input-waitlist:
-    backgroundColor: "{colors.paper}"
+  invitation-access:
+    backgroundColor: "{colors.paper-soft}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    height: "54px"
+    rounded: "{rounded.panel}"
 ---
 
 # Design System: Blobi web
 
 ## Overview
-A conventional desktop-app landing page held to Raycast and Arc level finish, chosen on purpose by the owner (2026-11-15). It is framed like the era it remembers: the page opens under a blue sky (Blobi's own `sky.svg` theme art) and closes on a green meadow, at the owner's request for something that recalls 2000s messengers without copying any product's artwork. Between the two, the reading sections stay white and quiet. Restraint is the point: one blue for actions, presence colours only where they mean presence or state.
+A finished desktop-app landing page with a clear early-access message. It opens under a blue sky using Blobi's own `sky.svg` theme art and closes on a green meadow. The reading sections stay quiet and white. Keep the nostalgic warmth without copying another messenger's artwork or interface; use blue for actions and presence colours only for presence and feature state.
 
 ## Colors
-Sky and meadow bookend the page: the hero sits on `sky-top` plus the Blobi `sky.svg` art and fades to `paper`; the waitlist closing sits on a rolling `grass-light`/`grass` crest over a `grass` to `grass-deep` field, with `grass-ink` text, and the footer continues in `grass-deep`. Inside, a restrained strategy: `paper` grounds the reading sections; `paper-soft` marks framed areas (the demo frame, the closing waitlist block, disabled fields). `ink` carries headings, `ink-secondary` body and leads, `ink-muted` notes and counts. `blobi-blue` is reserved for things you can act on (primary button, links, focus ring, selection wash). The four presence colours appear only as presence dots and feature-state lamps, never as decoration.
+Sky and meadow bookend the page: the hero sits on `sky-top` plus the Blobi `sky.svg` art and fades to `paper`; the invitation-access closing sits on a rolling `grass-light`/`grass` crest over a `grass` to `grass-deep` field, with `grass-ink` text, and the footer continues in `grass-deep`. Inside, a restrained strategy: `paper` grounds the reading sections; `paper-soft` marks framed areas. `ink` carries headings, `ink-secondary` body and leads, `ink-muted` notes. `blobi-blue` is reserved for actions, links and focus. The four presence colours appear only as presence dots and feature-state lamps, never as decoration.
 
 ## Typography
 Bricolage Grotesque (the `standard` variable build with width and optical-size axes) for display and section headlines, at `font-stretch: 88%`, weight 720, optical sizing on, balanced wrapping. The H1's closing full stop is the live presence dot: it takes the presence colour the visitor picks in the contacts window (hollow ring for invisible). It is the page's one signature detail; don't repeat it elsewhere. Figtree for everything else on the page. Body measure stays near 46ch in leads. The app replica is isolated from page typography: it uses Noto Sans by default, while Live Nostalgia Modern uses its Segoe UI stack with bundled Selawik fallback, then Tahoma and Noto Sans.
 
 ## Layout
-Centred `.wrap` of 1200px with a 16px gutter. Hero is a two-column grid (copy, then a 560px product column) that stacks under 1000px. Sections are spaced 96px apart (64px on phones), each opening with a heading block of at most 680px. Feature status uses a sticky heading column on the left and grouped rows on the right (ink rule under each state heading, hairlines between rows); it stacks under 900px.
+Centred `.wrap` of 1200px with a 16px gutter. The hero pairs concise product and invitation copy with the contact window, then stacks under 1000px. Keep section headings near 680px wide and use 96px section spacing (64px on phones). The three product states use a sticky heading column beside grouped rows on wide screens and stack on smaller screens. Keep site navigation available on phones by wrapping it below the brand row.
 
 ## Elevation & Depth
 Flat page. Depth exists only on the app windows (`shadow-window`: a 1px contact shadow plus a long soft drop) so they read as real windows sitting on the page. The hero overlaps the contacts window over a cropped conversation window that bleeds off the right edge.
 
 ## Shapes
-Small radii on controls (10px), 14px on the waitlist field, 20px on framed panels, 28px on the closing block. Dots are circles; nothing else is pill-shaped except the app's own UI.
+Small radii on controls (10px), 20px on framed panels, 28px on the closing block. Dots are circles; nothing else is pill-shaped except the app's own UI.
 
 ## Components
-Waitlist form: a field and button inside one bordered row that gains a blue ring on focus; turns dashed and grey when no endpoint is configured; status line below changes colour for sent and failed. Nav: wordmark, three anchors, project status with an amber dot, EN/ES segmented switch, dark waitlist button. Status column: lamp, state name, count, then name plus one-line summary per feature. Theme tile: a miniature app window in the theme's colours (title bar in its hero gradient, sidebar with an avatar, chat bubbles), 16:9, in a 3×3 grid that becomes a horizontal snap row on phones; name and source below. The demo window floats on the page with its own shadow, without a frame.
+Nav: wordmark, section links, invitation-only project status, EN/ES switch and an access link. Hero: one main demo action and one access-details action, with platform status close to the lead. Feature status: a lamp and state name followed by feature names and short summaries; hairlines divide rows. Demo controls for app theme and appearance stay outside the simulated app windows. The contact window shows avatars, favorites and presence; the conversation window shows direct chats only. Theme tiles remain 16:9 and become a horizontal snap row on phones. The demo window floats on the page with its own shadow, without an outer frame. The closing meadow explains invitation access; it is not a waitlist form.
 
 ## Do's and Don'ts
 - The app replica (`AppContacts`, `AppConversation`, `app-replica.css`, `BlobAvatar`) is isolated from page typography: Noto Sans by default, with Live Nostalgia Modern's documented Segoe UI/Selawik fallback stack.
-- `success` and `danger` are for waitlist status text only.
+- Use `early-access`, `in-progress` and `planned` for product capabilities; reserve `available` for verified website facts.
 - Do show the app instead of describing it; the replica is the hero image.
-- Do say plainly what is not built yet; every feature other than the site's own privacy is "in development" or "planned".
+- Say plainly that there is no end-to-end encryption, group chat, history sync or usable voice/video yet.
+- Label the browser demo as scripted and local. Keep it limited to capabilities that exist; do not imply that it sends messages.
+- Keep the light/dark preview control outside the simulated app header.
 - Don't add colour fields, gradients, glass or illustrations to the page around the app.
 - Don't add kickers or eyebrows above headings, or icon-plus-heading card grids.
 - Don't use presence colours for anything except presence and feature state.
