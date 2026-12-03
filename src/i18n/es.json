@@ -6,7 +6,7 @@
     "demo": "Demo",
     "status": "Estado",
     "themes": "Temas",
-    "waitlist": "Lista de espera"
+    "access": "Acceso anticipado"
   },
   "brand": {
     "home": "Inicio de Blobi",
@@ -14,26 +14,35 @@
   },
   "status": {
     "available": "Disponible",
+    "early-access": "Funciona en acceso anticipado",
     "in-progress": "En desarrollo",
     "planned": "Previsto",
-    "project": "En desarrollo, sin versión publicada"
+    "project": "Acceso anticipado por invitación · sin versión pública"
   },
   "home": {
-    "metaTitle": "Blobi: tus amigos, en línea otra vez",
-    "title": "Tus amigos, en línea otra vez.",
-    "lead": "Blobi es un mensajero de escritorio para Linux, Windows y macOS. Tus contactos tienen su propia ventana, los chats se abren en pestañas y se está construyendo sobre XMPP, el estándar abierto de mensajería.",
-    "tryPresence": "Pruébalo: cambia tu estado en la ventana de contactos o cambia el tema.",
+    "metaTitle": "Blobi: mensajería de escritorio con acceso por invitación",
+    "title": "La mensajería de escritorio de siempre, para hoy.",
+    "lead": "Blobi reúne contactos, presencia y chats directos en una app de escritorio basada en XMPP. Linux es la plataforma principal. El acceso anticipado es por invitación para un grupo pequeño; no hay descarga pública.",
+    "demoCta": "Probar la demo",
+    "accessCta": "Cómo acceder",
+    "tryPresence": "Prueba a cambiar tu presencia en la ventana de contactos. La vista del navegador es local.",
     "windowsTitle": "Los contactos en una ventana, las conversaciones en otra",
-    "demoLead": "Haz clic en un contacto para abrir una pestaña, manda un zumbido o repite el chat. Es una demostración guionizada que corre en tu navegador y no envía nada a ningún sitio.",
-    "statusTitle": "Lo que hay hasta ahora",
-    "statusLead": "Blobi todavía no tiene versión pública. Esta lista dice en qué punto está cada parte del prototipo de escritorio.",
-    "themesTitle": "Que se parezca a ti",
-    "themesLead": "Blobi trae dos temas: Live Nostalgia Modern, y Blobi en versión clara y oscura. Los otros ocho son paquetes de la comunidad, y el editor Theme Studio sigue en desarrollo.",
+    "demoLead": "Abre un contacto para añadir una pestaña, mandar un zumbido local o repetir la conversación guionizada. La vista no envía mensajes.",
+    "statusTitle": "Lo que funciona hoy",
+    "statusLead": "Estos estados describen la versión por invitación. Las interfaces de llamadas son experimentales; el cifrado de extremo a extremo está diseñado, pero no implementado.",
+    "notAvailableTitle": "Aún no está en esta versión",
+    "notAvailable": "No hay chats de grupo ni sincronización del historial, y la app no puede crear invitaciones.",
+    "platformsTitle": "Estado por plataforma",
+    "platformLinux": "Linux — plataforma principal",
+    "platformWindows": "Windows — compila y abre; con pocas pruebas",
+    "platformMac": "macOS — todavía no hay app",
+    "themesTitle": "Elige un estilo",
+    "themesLead": "Previsualiza los temas Blobi y Live Nostalgia Modern, además de temas de la comunidad. Los controles de vista no cambian el sitio.",
     "themeGallery": "Galería de temas",
     "builtInTheme": "Integrado, claro y oscuro",
     "communityTheme": "Tema de la comunidad",
-    "closingTitle": "¿Quieres saber cuándo podrás probarlo?",
-    "closingText": "Déjanos tu correo y te escribiremos cuando haya una versión que puedas instalar.",
+    "closingTitle": "El acceso anticipado es por invitación",
+    "closingText": "El acceso está limitado a un grupo pequeño. Si recibiste una invitación a Blobi, abre su enlace para canjearla y luego crea tu cuenta en la app de escritorio. No hay descarga pública.",
     "builtInThemeOne": "Integrado"
   },
   "waitlist": {
@@ -45,17 +54,18 @@
     "closed": "La lista de espera aún no está abierta. Vuelve pronto.",
     "trap": "Deja este campo vacío"
   },
-  "footer": {
-    "privacy": "Este sitio no usa cookies, analítica ni peticiones a terceros."
-  },
   "thanks": {
-    "metaTitle": "Revisa tu correo · Blobi",
-    "title": "Revisa tu correo",
-    "text": "Te hemos enviado un correo. Abre el enlace que trae para confirmar tu sitio en la lista de espera. Si no llega en unos minutos, mira en la carpeta de spam.",
+    "metaTitle": "Acceso anticipado por invitación · Blobi",
+    "title": "No hay una lista de espera pública",
+    "text": "Blobi está en acceso anticipado privado por invitación. Si recibiste una invitación, abre su enlace para canjearla y crear tu cuenta en la app de escritorio.",
     "back": "Volver a Blobi"
   },
   "themeSwitch": {
-    "label": "Tema"
+    "label": "Controles de vista previa",
+    "theme": "Tema de la app",
+    "appearance": "Apariencia de Blobi",
+    "light": "Clara",
+    "dark": "Oscura"
   },
   "invite": {
     "metaTitle": "Tu invitación · Blobi",
@@ -65,7 +75,7 @@
     "states": {
       "checking": "Comprobando tu invitación…",
       "noscript": "Esta página necesita JavaScript para comprobar tu invitación. Guarda el enlace: es tu invitación.",
-      "pending": "Esta invitación es válida hasta el {date}. Podrás crear tu cuenta cuando la aplicación esté disponible. Guarda este enlace.",
+      "pending": "Esta invitación es válida hasta el {date}. Guarda este enlace y canjéalo cuando quieras crear tu cuenta en la app de escritorio.",
       "used": "Esta invitación ya se utilizó.",
       "expired": "Esta invitación ha caducado.",
       "revoked": "Esta invitación fue revocada.",

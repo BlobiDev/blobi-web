@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const localized = z.object({ en: z.string().min(1), es: z.string().min(1) });
-export const featureStateSchema = z.enum(['available', 'in-progress', 'planned']);
+export const featureStateSchema = z.enum(['available', 'early-access', 'in-progress', 'planned']);
 export const featureSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   chapter: z.enum(['messaging', 'customization', 'privacy', 'server', 'open-source']),
@@ -12,7 +12,7 @@ export const featureSchema = z.object({
   detail: localized,
 });
 export const registrySchema = z.object({
-  project: z.object({ status: z.enum(['in-progress', 'planned']) }),
+  project: z.object({ status: z.enum(['early-access', 'in-progress', 'planned']) }),
   items: z.array(featureSchema).min(1),
 });
 export type Feature = z.infer<typeof featureSchema>;
