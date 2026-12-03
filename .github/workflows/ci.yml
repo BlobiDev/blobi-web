@@ -36,6 +36,8 @@ jobs:
         run: docker build -t blobi-web:ci .
       - name: Check canonical redirects and origin HTML
         run: scripts/check-seo-image.sh blobi-web:ci
+      - name: Check the invitation pages in the built image
+        run: scripts/check-invite-image.sh blobi-web:ci false
       - name: Scan the image (fails on any high or critical vulnerability)
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb \

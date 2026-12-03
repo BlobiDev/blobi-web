@@ -34,8 +34,10 @@ check_redirect /es/invitacion /es/invitacion/
 check_redirect /index.html /
 check_redirect '/es/index.html?source=test' '/es/?source=test'
 
-for path in / /es/ /robots.txt /sitemap.xml; do
-  body="$(curl -fsS --max-time 10 "http://127.0.0.1:$port$path")"
+for path in / /es/ /thanks/ /es/gracias/ /invite/ /es/invitacion/ /robots.txt /sitemap.xml; do
+  response="$(curl -fsS --max-time 10 -w '\n%{http_code}' "http://127.0.0.1:$port$path")" &&
+    [[ "${response##*$'\n'}" == 200 ]] || { echo "::error::$path did not answer 200" >&2; exit 1; }
+  body="${response%$'\n'*}"
   if grep -Eiq 'static\.cloudflareinsights\.com/beacon|/cdn-cgi/rum' <<<"$body"; then
     echo "::error::$path contains a Cloudflare analytics beacon" >&2
     exit 1
