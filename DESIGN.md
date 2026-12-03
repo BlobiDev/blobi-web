@@ -137,9 +137,9 @@ The palette pairs confident blue for actions with luminous sky and lively green 
 
 ## Typography
 
-**Display Font:** Bricolage Grotesque Variable (system UI sans-serif fallback)
-**Body Font:** Figtree Variable (system UI sans-serif fallback)
-**App Replica Font:** Noto Sans; Live Nostalgia Modern uses Segoe UI, bundled Selawik, Tahoma, then Noto Sans.
+- **Display Font:** Bricolage Grotesque Variable (system UI sans-serif fallback)
+- **Body Font:** Figtree Variable (system UI sans-serif fallback)
+- **App Replica Font:** Noto Sans; Live Nostalgia Modern uses Segoe UI, bundled Selawik, Tahoma, then Noto Sans.
 
 **Character:** Bricolage Grotesque gives headings a friendly, compact voice; its width axis is set to 88% with optical sizing on. Figtree keeps paragraphs and controls open and readable. The app replica is deliberately separate so its desktop themes retain their own character.
 
@@ -147,7 +147,7 @@ The palette pairs confident blue for actions with luminous sky and lively green 
 - **Display** (720, 46–80px, 0.98 line height): The landing-page hero heading.
 - **Headline** (720, 32–46px, 1.05 line height): Section headings.
 - **Body** (400, 17px, 1.6 line height): General site copy.
-- **Lead** (400, 18px, 1.55 line height): Introductory paragraphs, kept near 46ch.
+- **Lead** (400, responsive 17–19px, 1.55 line height): Introductory paragraphs, kept near 46ch.
 - **Label** (600, 14px, 1.45 line height): Navigation, status, and compact supporting text.
 - **App replica** (400, 13px base, 1.35 line height): The simulated desktop messenger only.
 
