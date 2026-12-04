@@ -7,9 +7,11 @@ import AppContacts from './AppContacts.astro';
 import AppConversation from './AppConversation.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import '../styles/app-replica.css';
+import { invitesApiBase } from '../lib/invites.mjs';
 
 const { lang = 'en' } = Astro.props as { lang: 'en' | 'es' };
 const copy = lang === 'es' ? es : en;
+const statsApi = invitesApiBase(import.meta.env);
 const states = ['early-access', 'in-progress', 'planned'] as const;
 const features = registry.items;
 const themeStyle = (colors: Record<string, string>) => Object.entries(colors).map(([key, value]) => `--theme-${key}:${value}`).join(';');
@@ -82,12 +84,16 @@ const themeStyle = (colors: Record<string, string>) => Object.entries(colors).ma
       <img src="/brand/blobi-icon.svg" alt="" width="104" height="104" loading="lazy"/>
       <h2 id="closing-title">{copy.home.closingTitle}</h2>
       <p>{copy.home.closingText}</p>
+      {statsApi && <p class="registered-count" data-registered-count={`${statsApi}/v1/stats`} hidden>
+        <strong></strong> {lang === 'es' ? 'cuentas registradas' : 'registered accounts'}
+      </p>}
     </div>
   </section>
 </main>
 
 <script src="../scripts/home.ts"></script>
 <style>
+.registered-count[hidden]{display:none}
 .home{overflow-x:clip}
 .sky{margin-top:-65px;padding-top:65px;background:url(/theme/blobi/sky.svg) center top/cover no-repeat,var(--sky-top)}
 .sky::after{display:block;height:56px;content:"";background:linear-gradient(transparent,var(--bg))}

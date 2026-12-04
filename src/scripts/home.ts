@@ -293,3 +293,18 @@ mainConversation?.querySelectorAll<HTMLButtonElement>('[data-nudge]').forEach((b
   };
   requestAnimationFrame(tick);
 }));
+
+const count = document.querySelector<HTMLElement>('[data-registered-count]');
+const total = count?.querySelector('strong');
+const statsUrl = count?.dataset.registeredCount;
+if (count && total && statsUrl) {
+  fetch(statsUrl, { credentials: 'omit', priority: 'low', signal: AbortSignal.timeout(5000) })
+    .then(async (response) => {
+      if (!response.ok) return;
+      const value = (await response.json())?.registered_accounts;
+      if (!Number.isSafeInteger(value) || value < 0) return;
+      total.textContent = new Intl.NumberFormat(lang).format(value);
+      count.hidden = false;
+    })
+    .catch(() => { /* Keep the optional counter hidden when stats are unavailable. */ });
+}
