@@ -7,9 +7,11 @@ import AppContacts from './AppContacts.astro';
 import AppConversation from './AppConversation.astro';
 import ThemeSwitch from './ThemeSwitch.astro';
 import '../styles/app-replica.css';
+import { invitesApiBase } from '../lib/invites.mjs';
 
 const { lang = 'en' } = Astro.props as { lang: 'en' | 'es' };
 const copy = lang === 'es' ? es : en;
+const statsApi = invitesApiBase(import.meta.env);
 const states = ['early-access', 'in-progress', 'planned'] as const;
 const features = registry.items;
 const summaries = [
@@ -99,6 +101,9 @@ const themeStyle = (colors: Record<string, string>) => Object.entries(colors).ma
       <img src="/brand/blobi-icon.svg" alt="" width="104" height="104" loading="lazy"/>
       <h2 id="closing-title">{copy.home.closingTitle}</h2>
       <p>{copy.home.closingText}</p>
+      {statsApi && <p class="registered-count" data-registered-count={`${statsApi}/v1/stats`} hidden>
+        <strong></strong> {lang === 'es' ? 'cuentas registradas' : 'registered accounts'}
+      </p>}
     </div>
   </section>
 </main>
@@ -204,6 +209,7 @@ const themeStyle = (colors: Record<string, string>) => Object.entries(colors).ma
 .meadow{position:relative;margin-top:120px;background:linear-gradient(var(--grass-2),var(--grass-3) 70%,var(--grass-deep));color:var(--grass-ink)}
 .meadow-crest{position:absolute;inset-block-end:calc(100% - 3px);inset-inline-start:0;display:block;inline-size:100%;block-size:clamp(64px,9vw,140px)}
 .meadow-inner{display:grid;justify-items:center;padding:24px 0 88px;text-align:center}
+.registered-count[hidden]{display:none}
 .meadow img{margin-top:-64px;margin-bottom:16px;filter:drop-shadow(0 12px 14px rgb(11 48 9/.25))}
 .meadow h2{color:var(--grass-ink)}
 .meadow p{max-width:50ch;margin:14px 0 0;color:var(--grass-ink);font-size:1.08rem;line-height:1.55}
