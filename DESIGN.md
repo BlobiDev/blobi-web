@@ -199,7 +199,7 @@ Controls use friendly small corners (10–12px). Cards and windows use broader c
 - **Status cards:** Soft-paper surfaces, fine rules, and a semantic state lamp. Stack feature name and explanation on mobile.
 - **Invitation card:** A quiet, outlined surface with a blue line icon and concise access instruction.
 - **App windows:** Show the contacts panel in front of the conversation window. Keep the real avatars, favorites, presence, and conversation visible; the app's selected theme owns its internal chrome and colors.
-- **Registered count:** If the optional first-party statistics API is configured, show its localized total only after receiving a safe, non-negative integer. Keep the count hidden when the API is unconfigured or unavailable.
+- **Registered count:** If the optional statistics API is configured, show its localized total only after receiving a safe, non-negative integer. Keep the count hidden when the API is unconfigured or unavailable.
 - **Theme cards:** Small 16:9 previews with a fine border, 14px corners, and a gentle hover lift.
 
 **The Real Interface Rule.** Keep the demo composed from current app components so visible controls and details reflect the product.
