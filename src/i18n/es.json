@@ -10,7 +10,8 @@
   },
   "brand": {
     "home": "Inicio de Blobi",
-    "mascot": "La mascota de Blobi"
+    "mascot": "Las mascotas de Blobi",
+    "shareImageAlt": "Las mascotas de Blobi con un globo de chat"
   },
   "status": {
     "available": "Disponible",
@@ -20,14 +21,20 @@
     "project": "Acceso anticipado por invitación · sin versión pública"
   },
   "home": {
-    "metaTitle": "Blobi: mensajería de escritorio con acceso por invitación",
-    "title": "La mensajería de escritorio de siempre, para hoy.",
-    "lead": "Blobi reúne contactos, presencia y chats directos en una app de escritorio basada en XMPP. Linux es la plataforma principal. El acceso anticipado es por invitación para un grupo pequeño; no hay descarga pública.",
-    "demoCta": "Probar la demo",
-    "accessCta": "Cómo acceder",
-    "tryPresence": "Prueba a cambiar tu presencia en la ventana de contactos. La vista del navegador es local.",
-    "windowsTitle": "Los contactos en una ventana, las conversaciones en otra",
-    "demoLead": "Abre un contacto para añadir una pestaña, mandar un zumbido local o repetir la conversación guionizada. La vista no envía mensajes.",
+    "metaTitle": "Blobi — mensajería de escritorio en acceso privado por invitación",
+    "metaDescription": "Blobi es mensajería de escritorio con contactos y chats directos. Acceso por invitación; Linux es principal. Sin descarga pública ni versión web.",
+    "title": "Mensajería de escritorio para estar cerca.",
+    "lead": "Acceso anticipado privado y por invitación. Linux es la plataforma principal. No hay descarga pública ni versión web.",
+    "demoCta": "Ver la demo",
+    "accessCta": "Cómo funciona el acceso por invitación",
+    "tryPresence": "Cambia tu presencia en la ventana de contactos. Esta vista se queda en esta página.",
+    "previewLabel": "Vista local de la app de escritorio · guionizada · no envía mensajes · no es una versión web",
+    "windowsTitle": "La app de escritorio, en dos ventanas",
+    "demoLead": "Esta vista local es guionizada y no envía mensajes. Blobi es una app de escritorio; no hay versión web.",
+    "inviteTitle": "Si recibiste una invitación, abre su enlace para canjearla y crea tu cuenta en la app de escritorio.",
+    "summaryEarly": "Mensajería, contactos, presencia, chats directos y favoritos.",
+    "summaryProgress": "Las llamadas todavía no son utilizables.",
+    "summaryPlanned": "El cifrado de extremo a extremo está diseñado, aún no implementado.",
     "statusTitle": "Lo que funciona hoy",
     "statusLead": "Estos estados describen la versión por invitación. Las interfaces de llamadas son experimentales; el cifrado de extremo a extremo está diseñado, pero no implementado.",
     "notAvailableTitle": "Aún no está en esta versión",
@@ -42,7 +49,7 @@
     "builtInTheme": "Integrado, claro y oscuro",
     "communityTheme": "Tema de la comunidad",
     "closingTitle": "El acceso anticipado es por invitación",
-    "closingText": "El acceso está limitado a un grupo pequeño. Si recibiste una invitación a Blobi, abre su enlace para canjearla y luego crea tu cuenta en la app de escritorio. No hay descarga pública.",
+    "closingText": "El acceso está limitado a un grupo pequeño. Si recibiste una invitación a Blobi, abre su enlace para canjearla y luego crea tu cuenta en la app de escritorio. No hay descarga pública ni versión web.",
     "builtInThemeOne": "Integrado"
   },
   "waitlist": {

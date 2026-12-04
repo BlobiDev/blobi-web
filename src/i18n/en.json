@@ -10,7 +10,8 @@
   },
   "brand": {
     "home": "Blobi home",
-    "mascot": "The Blobi mascot"
+    "mascot": "Blobi's mascots",
+    "shareImageAlt": "Blobi's mascots with a chat bubble"
   },
   "status": {
     "available": "Available",
@@ -20,14 +21,20 @@
     "project": "Invitation-only early access · no public release"
   },
   "home": {
-    "metaTitle": "Blobi: desktop messenger in invitation-only early access",
-    "title": "A familiar desktop messenger, built for today.",
-    "lead": "Blobi brings contacts, presence and direct chats into a desktop app built on XMPP. Linux is the main platform. Early access is by invitation for a small group; there is no public download.",
-    "demoCta": "Try the browser demo",
-    "accessCta": "How to get in",
-    "tryPresence": "Try changing your presence in the contacts window. The browser preview stays local.",
-    "windowsTitle": "Contacts in one window, conversations in another",
-    "demoLead": "Open a contact to add a tab, send a local nudge, or replay the scripted conversation. The preview sends no messages.",
+    "metaTitle": "Blobi — desktop messenger in private, invitation-only early access",
+    "metaDescription": "Blobi is a desktop messenger for contacts, presence and direct chats. Private early access by invitation. Linux is primary; no public download or web version.",
+    "title": "A desktop messenger for close connections.",
+    "lead": "Private, invitation-only early access. Linux is the primary platform. No public download or web version.",
+    "demoCta": "Explore the demo",
+    "accessCta": "How invitation access works",
+    "tryPresence": "Change your presence in the contacts window. This preview stays on this page.",
+    "previewLabel": "Local desktop app preview · scripted · no messages sent · not a web version",
+    "windowsTitle": "The desktop app, in two windows",
+    "demoLead": "This local preview is scripted and sends no messages. Blobi is a desktop app; there is no web version.",
+    "inviteTitle": "If you received an invitation, open its link to redeem it and create your account in the desktop app.",
+    "summaryEarly": "Messaging, contacts, presence, direct chats and favorites.",
+    "summaryProgress": "Calls are not usable.",
+    "summaryPlanned": "End-to-end encryption is designed, not implemented.",
     "statusTitle": "What works today",
     "statusLead": "These states describe the invitation build. Call interfaces are experimental; end-to-end encryption is designed but not implemented.",
     "notAvailableTitle": "Not in this build",
@@ -42,7 +49,7 @@
     "builtInTheme": "Built in, light and dark",
     "communityTheme": "Community theme",
     "closingTitle": "Early access is by invitation",
-    "closingText": "Access is limited to a small group. If you received a Blobi invitation, open its link to redeem it, then create your account in the desktop app. There is no public download.",
+    "closingText": "Access is limited to a small group. If you received a Blobi invitation, open its link to redeem it, then create your account in the desktop app. There is no public download or web version.",
     "builtInThemeOne": "Built in"
   },
   "waitlist": {
